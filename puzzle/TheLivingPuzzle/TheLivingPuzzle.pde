@@ -3,6 +3,7 @@ PImage [] pieces = new PImage[65];
 float[] pieceX = new float[65];
 float[] pieceY = new float[65];
 boolean moving = false;
+int pieceSelected = -1;
 void setup()
 {
   size(750, 750);
@@ -42,10 +43,21 @@ void draw()
     }
   }
   if (moving) {
-    pieceX[0] = mouseX;
-    pieceY[0] = mouseY;
+    pieceX[pieceSelected] = mouseX;
+    pieceY[pieceSelected] = mouseY;
   }
 }
 void mousePressed() {
-  moving = true;
+  for (int i = 0; i < 65; i++)
+  {
+    if (mouseX > pieceX[i] && mouseX < pieceX[i] + 55 && mouseY > pieceY[i] && mouseY < pieceY[i] + 140)
+    {
+      pieceSelected = i;
+      moving = true;
+    }
+  }
+}
+void mouseReleased() {
+  moving = false;
+  pieceSelected = -1;
 }
