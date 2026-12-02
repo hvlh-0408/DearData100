@@ -2,8 +2,12 @@ PImage puzzleArt;
 PImage [] pieces = new PImage[65];
 float[] pieceX = new float[65];
 float[] pieceY = new float[65];
+float[] correctX = new float[65];
+float[] correctY = new float[65];
 boolean moving = false;
 int pieceSelected = -1;
+boolean[] snapped = new boolean[65];
+
 void setup()
 {
   size(750, 750);
@@ -14,6 +18,8 @@ void setup()
     for (int column = 0; column < 13; column++)
     {
       pieces[pieceNum] = puzzleArt.get(column * 83, row * 216, 83, 216);
+      correctX[pieceNum] = 20 + (column * 55);
+      correctY[pieceNum] = 20 + (row * 140);
       pieceNum++;
     }
   }
@@ -42,22 +48,42 @@ void draw()
       pieceNum++;
     }
   }
-  if (moving) {
+  if (moving && pieceSelected !=-1) {
     pieceX[pieceSelected] = mouseX;
     pieceY[pieceSelected] = mouseY;
   }
 }
 void mousePressed() {
+  pieceSelected = -1;
   for (int i = 0; i < 65; i++)
   {
-    if (mouseX > pieceX[i] && mouseX < pieceX[i] + 55 && mouseY > pieceY[i] && mouseY < pieceY[i] + 140)
+    if (mouseX > pieceX[i] && mouseX < pieceX[i] + 55 && mouseY > pieceY[i] && mouseY < pieceY[i] + 140 && snapped[i] == false)
     {
       pieceSelected = i;
       moving = true;
+      break;
     }
   }
 }
 void mouseReleased() {
+  println(pieceSelected);
+  if (pieceSelected == -1) {
+    return;
+  }
   moving = false;
+
+  if (pieceSelected !=1)
+  {
+    float d = dist(pieceX[pieceSelected],
+      pieceY[pieceSelected],
+      correctX[pieceSelected],
+      correctY[pieceSelected]);
+    if (d<150) {
+      println("SNAPPED");
+      pieceX[pieceSelected] = correctX[pieceSelected];
+      pieceY[pieceSelected] = correctY[pieceSelected];
+      snapped[pieceSelected] = true;
+    }
+  }
   pieceSelected = -1;
 }
