@@ -8,6 +8,7 @@ float[] correctY = new float[65];
 boolean moving = false;
 int pieceSelected = -1;
 boolean[] snapped = new boolean[65];
+boolean puzzleComplete = false;
 
 void setup()
 {
@@ -61,6 +62,12 @@ void draw()
     pieceX[pieceSelected] = mouseX;
     pieceY[pieceSelected] = mouseY;
   }
+  if (puzzleComplete) {
+    fill(0);
+    textSize(45);
+    textAlign(CENTER);
+    text("PUZZLE HAS BEEN COMPLETED!", width/2, height/2);
+  }
 }
 void mousePressed() {
   pieceSelected = -1;
@@ -92,6 +99,13 @@ void mouseReleased() {
       pieceX[pieceSelected] = correctX[pieceSelected];
       pieceY[pieceSelected] = correctY[pieceSelected];
       puzzlePieces[pieceSelected].snapped = true;
+      puzzleComplete = true;
+      for (int i = 0; i <65; i++) {
+        if (puzzlePieces[i].snapped == false) {
+          puzzleComplete = false;
+          break;
+        }
+      }
     }
   }
   pieceSelected = -1;
