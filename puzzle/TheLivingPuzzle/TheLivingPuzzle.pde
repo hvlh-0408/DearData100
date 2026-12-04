@@ -1,3 +1,4 @@
+import processing.sound.*;
 PImage puzzleArt;
 PImage [] pieces = new PImage[65];
 PuzzlePiece [] puzzlePieces = new PuzzlePiece[65];
@@ -9,11 +10,14 @@ boolean moving = false;
 int pieceSelected = -1;
 boolean[] snapped = new boolean[65];
 boolean puzzleComplete = false;
+SoundFile music;
+boolean musicStarted = false;
 
 void setup()
 {
   size(750, 750);
   puzzleArt = loadImage("artworkfinal.png");
+  music = new SoundFile(this, "puzzle instrumental.mp3");
   int pieceNum = 0;
   for (int i = 0; i < 65; i++) {
     puzzlePieces[i] = new PuzzlePiece();
@@ -77,6 +81,10 @@ void mousePressed() {
     {
       pieceSelected = i;
       moving = true;
+      if (musicStarted == false) {
+        music.play();
+        musicStarted = true;
+      }
       break;
     }
   }
